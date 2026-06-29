@@ -11,28 +11,28 @@
 
 ```
 app/
-├── main.py                    # Точка входа FastAPI, сборка приложения, /health, create_all
+├── main.py                    
 ├── core/
-│   ├── config.py              # Settings из .env (pydantic-settings)
-│   ├── security.py            # JWT + хеширование паролей (passlib/bcrypt)
-│   └── errors.py              # Доменные исключения
+│   ├── config.py              
+│   ├── security.py            
+│   └── errors.py              
 ├── db/
-│   ├── base.py                # DeclarativeBase
-│   ├── session.py             # Async engine + sessionmaker
-│   └── models.py              # ORM-модели User, ChatMessage
-├── schemas/                   # Pydantic-схемы (auth, user, chat)
-├── repositories/              # Доступ к данным (ТОЛЬКО SQL/ORM)
+│   ├── base.py                
+│   ├── session.py             
+│   └── models.py              
+├── schemas/                   
+├── repositories/              
 │   ├── users.py
 │   └── chat_messages.py
 ├── services/
-│   └── openrouter_client.py   # Клиент OpenRouter (HTTP)
-├── usecases/                  # Бизнес-логика
+│   └── openrouter_client.py   
+├── usecases/                 
 │   ├── auth.py
 │   └── chat.py
-└── api/                       # Тонкий HTTP-слой
-    ├── deps.py                # Dependency Injection + текущий пользователь по JWT
-    ├── routes_auth.py         # /auth/*
-    └── routes_chat.py         # /chat/*
+└── api/                       
+    ├── deps.py                
+    ├── routes_auth.py         
+    └── routes_chat.py         
 ```
 
 Принципы:
@@ -124,7 +124,7 @@ Swagger UI: <http://0.0.0.0:8000/docs>
 ## Демонстрация работы
 
 > При регистрации используется email формата `student_surname@email.com`
-> (в примерах ниже — `student_dublin@email.com`).
+> (в примерах ниже — `dublin@email.com`).
 
 ### 1. Swagger UI со всеми эндпоинтами
 
@@ -132,7 +132,7 @@ Swagger UI: <http://0.0.0.0:8000/docs>
 
 ### 2. Регистрация пользователя — `POST /auth/register`
 
-Email формата `student_dublin@email.com`, в ответе `201` с `UserPublic`.
+Email формата `dublin@email.com`, в ответе `201` с `UserPublic`.
 
 ![Регистрация](docs/screenshots/02_register.jpg)
 
