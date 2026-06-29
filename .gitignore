@@ -5,4 +5,3 @@ __pycache__/
 app.db
 *.db
 .ruff_cache/
-.claude/
